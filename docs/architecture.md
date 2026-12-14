@@ -9,6 +9,7 @@ flowchart TB
     U[Client / demo page] -->|POST /check, X-API-Key| G
 
     subgraph G[Gateway: FastAPI on Modal CPU]
+        direction TB
         G1[Authenticate and validate input] --> G2[Remove paper title from the retrieval query]
         G2 --> G3[BM25 over the paper's sentences, top 5]
         G3 --> G4[Build prompt: system instructions + title + 5 numbered sentences + full claim]
