@@ -72,7 +72,7 @@ flowchart TB
    retrieved sentences; otherwise the answer is mapped to NOT_ENOUGH_INFO and flagged as ungrounded.
    Every returned quote is therefore a sentence of the paper.
 
-The judge is served by vLLM on an L4 GPU on Modal with scale-to-zero; retrieval, authentication,
+The model is served by vLLM on an L4 GPU on Modal with scale-to-zero; retrieval, authentication,
 uploads and the grounding check run in a separate CPU gateway (FastAPI). Details:
 [architecture](docs/architecture.md).
 
