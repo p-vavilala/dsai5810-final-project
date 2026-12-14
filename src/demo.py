@@ -45,7 +45,7 @@ def format_result(r: dict) -> str:
     for i, sentence in enumerate(r["evidence"], start=1):
         text = html.escape(sentence)
         if sentence == r.get("quote"):
-            text = f'<mark style="color:#000"><b>{text}</b></mark> &larr; cited'
+            text = f'<mark style="background:#ffe066;color:#111"><b style="color:#111">{text}</b></mark> &larr; cited'
         rows.append(f"<li>{text}</li>")
     grounded = "" if r["grounded"] else "<p><i>Model output was not grounded; shown as NEI.</i></p>"
     return (
