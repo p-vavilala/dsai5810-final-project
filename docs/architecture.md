@@ -4,6 +4,7 @@ The system runs as two Modal services: a CPU gateway that performs every step ex
 and a GPU inference server that runs only the model.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryColor": "#e8f0fe", "primaryTextColor": "#0b1f3a", "primaryBorderColor": "#1a56db", "secondaryColor": "#e8f0fe", "tertiaryColor": "#f5f7fb", "lineColor": "#8a9bb5", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f5f7fb", "clusterBorder": "#1a56db", "titleColor": "#0b1f3a"}}}%%
 flowchart LR
     U[Client / demo page] -->|POST /check, X-API-Key| G
 
@@ -44,6 +45,7 @@ flowchart LR
 ## Offline pipeline
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryColor": "#e8f0fe", "primaryTextColor": "#0b1f3a", "primaryBorderColor": "#1a56db", "secondaryColor": "#e8f0fe", "tertiaryColor": "#f5f7fb", "lineColor": "#8a9bb5", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f5f7fb", "clusterBorder": "#1a56db", "titleColor": "#0b1f3a"}}}%%
 flowchart TD
     P[61 arXiv ML papers -> sentences] --> C[Claude Opus 5.5 generates labeled claims]
     C --> S{Split by paper}

@@ -55,11 +55,12 @@ reader confirm the flag against the source.
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[claim + paper id] --> B[BM25 search over the paper's sentences]
-    B -->|top 5 sentences| C[Judge: Qwen3-4B + LoRA on vLLM]
-    C -->|JSON: verdict, sentence number, reason| D[Grounding check]
-    D --> E[verdict + quoted sentence]
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "16px", "primaryColor": "#e8f0fe", "primaryTextColor": "#0b1f3a", "primaryBorderColor": "#1a56db", "secondaryColor": "#e8f0fe", "tertiaryColor": "#f5f7fb", "lineColor": "#8a9bb5", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f5f7fb", "clusterBorder": "#1a56db", "titleColor": "#0b1f3a"}}}%%
+flowchart TB
+    A["Claim + cited paper"] --> B["Lexical retrieval (BM25)<br/>top 5 sentences"]
+    B --> C["Qwen3-4B + LoRA on vLLM<br/>JSON-schema constrained decoding"]
+    C --> D["Grounding check<br/>cited sentence must be retrieved"]
+    D --> E["Verdict + quoted sentence"]
 ```
 
 1. Retrieval. Lexical retrieval (BM25) selects the top 5 sentences of the paper for the claim, with
