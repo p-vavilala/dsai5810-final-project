@@ -1,0 +1,25 @@
+{
+  "api": "https://p-vavilala--claim-detective-api-api.us-east.modal.run",
+  "gpu": "L4 (one judge container)",
+  "usd_per_hour_assumed": 0.8,
+  "wake_up_s": 230.90472291596234,
+  "one_at_a_time": {
+    "n": 16,
+    "p50_s": 1.713683707988821,
+    "p95_s": 2.125103750033304,
+    "max_s": 2.125103750033304,
+    "claims_per_s": 0.560758286672525,
+    "usd_per_1000_claims": 0.39628878877718104
+  },
+  "eight_in_parallel": {
+    "n": 56,
+    "p50_s": 2.1817704589338973,
+    "p95_s": 2.786280917003751,
+    "max_s": 2.9061347499955446,
+    "claims_per_s": 3.5367570183329775,
+    "usd_per_1000_claims": 0.06283219940479963
+  },
+  "mean_prompt_tokens": 409.1666666666667,
+  "mean_output_tokens": 39.416666666666664,
+  "grounded_rate": 1.0
+}

@@ -1,0 +1,40 @@
+[project]
+name = "final-project"
+version = "0.1.0"
+description = "Claim Detective: a LoRA-trained small model that checks claims about ML papers against the paper text"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pypdf>=7.3.1",
+    "python-multipart>=0.0.34",
+]
+
+[project.optional-dependencies]
+retrieval = [
+    "sentence-transformers>=5",
+]
+demo = [
+    "gradio>=5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.4",
+]
+
+[tool.pytest.ini_options]
+addopts = "--cov=src --cov-fail-under=80"
+
+[tool.coverage.run]
+# GPU-only code: runs inside the Modal image (needs vllm, torch, modal), checked by smoke runs.
+omit = ["src/modal_judge.py", "src/deploy.py"]
+
+[tool.ruff]
+line-length = 100
+# Modal GPU images run Python 3.12, so keep syntax 3.12-compatible.
+target-version = "py312"

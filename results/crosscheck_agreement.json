@@ -1,0 +1,13 @@
+{
+ "n": 447,
+ "missing": 0,
+ "agreement": 0.7315436241610739,
+ "agreement_by_generator_label": {
+  "SUPPORTED": 0.9747899159663865,
+  "EXAGGERATED": 0.04201680672268908,
+  "CONTRADICTED": 0.9747899159663865,
+  "NOT_ENOUGH_INFO": 1.0
+ },
+ "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+ "seconds": 305.92543745040894
+}
